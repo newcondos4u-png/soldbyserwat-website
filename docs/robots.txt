@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /listing.html
+
+Sitemap: https://soldbyserwat.com/sitemap.xml

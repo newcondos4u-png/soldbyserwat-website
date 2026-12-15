@@ -1,0 +1,15 @@
+{
+  "name": "Serwat Ahmed Real Estate",
+  "short_name": "Serwat Ahmed",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f2529",
+  "theme_color": "#0f2529",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
