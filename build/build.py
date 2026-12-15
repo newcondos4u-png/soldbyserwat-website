@@ -53,6 +53,16 @@ REGION_IMG = {"toronto": ["sky_dusk", "sky_night", "sky_lake", "sky_pano", "sky_
               "peel": ["house_modern", "house_trees", "living"], "york": ["house_stone", "villa", "house_pool", "house_green", "lounge", "house_night", "chaise", "window", "pendants"],
               "durham": ["house_trees", "house_green", "living", "house_modern", "lounge", "window", "chaise", "pendants"], "halton": ["villa", "house_pool", "house_stone", "house_night"]}
 
+ICONS = {
+    "Instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>',
+    "Facebook": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H7.8v3h2.6V21h3.1z"/></svg>',
+}
+def socials(cls="social"):
+    items = [(n, SITE[n.lower()]) for n in ("Instagram", "Facebook") if SITE.get(n.lower())]
+    if not items:
+        return ""
+    return f'<div class="{cls}">' + "".join(f'<a href="{u}" target="_blank" rel="me noopener" aria-label="Serwat Ahmed on {n}" title="{n}">{ICONS[n]}</a>' for n, u in items) + "</div>"
+
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs")
 esc = html.escape
 TODAY = date.today().isoformat()
@@ -227,7 +237,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>
-<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="Mobile"><ol>{drawer}</ol></nav><div class="drawer__foot"><a href="{tel()}">{SITE['phone']}</a>{mail()}</div></div>
+<div class="drawer" id="drawer" aria-hidden="true"><nav aria-label="Mobile"><ol>{drawer}</ol></nav><div class="drawer__foot"><a href="{tel()}">{SITE['phone']}</a>{mail()}{socials()}</div></div>
 <main id="main">
 {body}
 </main>
@@ -251,7 +261,7 @@ def footer(root):
     <div class="footer__cols">
       <div><h2>Serwat Ahmed</h2><p class="muted">{SITE['title']}<br>Over 15 years serving the GTA<br>English, Urdu and Hindi</p></div>
       <div><h2>Location</h2><p class="muted">{SITE['brokerage']}, {SITE['brokerage_type']}<br>{SITE['brokerage_address']}</p></div>
-      <div><h2>Contact</h2><ul><li><a href="{tel()}">{SITE['phone']}</a></li>{mail("<li>", "") + "</li>" if SITE["email"] else ""}{social}<li><a href="{root}contact.html">Book a consultation</a></li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="{tel()}">{SITE['phone']}</a></li>{mail("<li>", "") + "</li>" if SITE["email"] else ""}<li><a href="{root}contact.html">Book a consultation</a></li></ul>{socials()}</div>
       <div><h2>Explore</h2><ul><li><a href="{root}listings.html">Properties</a></li><li><a href="{root}communities.html">Communities</a></li><li><a href="{root}services.html">Services</a></li><li><a href="{root}sell.html#valuation">Home valuation</a></li><li><a href="{root}about.html">About Serwat</a></li></ul></div>
     </div>
     <div class="footer__legal">
@@ -396,6 +406,7 @@ def build_home():
       <h2 class="t-2">Work with Serwat</h2>
       <p class="ital">Honest advice, sharp negotiation and personal service, in English, Urdu or Hindi.</p>
       <p class="ital">Call or text <a class="link" href="{tel()}">{SITE['phone']}</a></p>
+      {socials()}
     </div>
     <div class="work__box" data-fade style="--d:.2s">
       <h2 class="t-3" style="margin-bottom:1.6rem">Book a private consultation</h2>
@@ -671,6 +682,8 @@ def build_contact():
       <h2>Reach Serwat directly</h2>
       <p><a class="link t-3" href="{tel()}">{SITE['phone']}</a></p>
       {"<p>" + mail("", "link") + "</p>" if SITE["email"] else ""}
+      <h3>Follow Serwat</h3>
+      {socials("social social--dark")}
       <h3>Brokerage</h3>
       <p>{SITE['brokerage']}, {SITE['brokerage_type']}<br>{SITE['brokerage_address']}</p>
       <h3>Areas served</h3>
