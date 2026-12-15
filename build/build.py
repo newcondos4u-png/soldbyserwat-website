@@ -328,7 +328,7 @@ def build_home():
     <p class="lede" data-fade>With {SITE['years']} years of experience in resale, pre-construction, leasing and commercial real estate, Serwat has helped families, investors and business owners in every corner of the Greater Toronto Area. A four time top producer in Durham Region, Serwat brings honest advice, sharp negotiation and a trusted team to every move.</p>
     <div class="btn-row" data-fade><a class="btn" href="about.html">Learn more</a></div>
   </div>
-  <div class="img-reveal intro__img"><img src="assets/img/serwat-ahmed.jpg" alt="Serwat Ahmed, GTA REALTOR with The Agency, Brokerage" loading="lazy" style="object-position:50% 20%"></div>
+  <div class="img-reveal intro__img"><img src="assets/img/serwat-ahmed.jpg?v={VER}" alt="Serwat Ahmed, GTA REALTOR with The Agency, Brokerage" loading="lazy" style="object-position:50% 20%"></div>
 </section>
 
 <section class="section dark" id="ch3" data-theme="dark" aria-label="By the numbers">
@@ -414,7 +414,7 @@ def build_about():
   <div class="wrap split">
     <div class="portrait" data-fade>
       <span class="portrait__mono" aria-hidden="true">SA</span>
-      <img src="assets/img/serwat-ahmed.jpg" alt="Portrait of {SITE['name']}, GTA REALTOR" loading="lazy" onerror="this.remove()">
+      <img src="assets/img/serwat-ahmed.jpg?v={VER}" alt="Portrait of {SITE['name']}, GTA REALTOR" loading="lazy" onerror="this.remove()">
     </div>
     <div class="prose">
       <h2 data-split>Hello, I'm Serwat.</h2>
