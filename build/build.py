@@ -206,7 +206,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <meta name="theme-color" content="#0f2529">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="{root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{root}assets/css/main.css">
 {ld}
 </head>
@@ -217,7 +217,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <div class="cursor" aria-hidden="true"><span>View</span></div>
 <header class="nav" id="top">
   <div class="wrap nav__in">
-    <a class="brand" href="{root}index.html" aria-label="{SITE['name']}, home"><span class="brand__name">{SITE['name']}</span><span class="brand__sub">{SITE['brokerage']}, {SITE['brokerage_type']}</span></a>
+    <a class="brand" href="{root}index.html" aria-label="{SITE['name']}, home"><span class="brand__txt"><span class="brand__name">{SITE['name']}</span><span class="brand__sub">{SITE['brokerage']}, {SITE['brokerage_type']}</span></span></a>
     <nav aria-label="Main"><ul class="nav__links">{links}<li><a class="btn" data-magnetic href="{root}contact.html">Book a consultation</a></li></ul></nav>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
@@ -239,26 +239,19 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
     return url
 
 def footer(root):
-    top = ["toronto-downtown", "toronto-midtown", "toronto-north-york", "mississauga", "oakville", "vaughan", "markham", "richmond-hill", "pickering", "whitby"]
-    comm = "".join(f'<li><a href="{root}communities/{s}.html">{BY_SLUG[s]["name"]}</a></li>' for s in top)
     social = "".join(f'<li><a href="{u}" rel="me noopener" target="_blank">{n}</a></li>' for n, u in (("Instagram", SITE["instagram"]), ("Facebook", SITE["facebook"]), ("LinkedIn", SITE["linkedin"])) if u)
     return f"""<footer class="footer" data-theme="dark">
   <div class="wrap">
-    <div class="footer__cta">
-      <p style="font-family:var(--f-display);font-size:clamp(2.4rem,5vw,4.8rem);line-height:1.05;font-weight:300;margin:0;max-width:16ch">Your next move starts with a conversation.</p>
-      <a class="btn btn--solid" data-magnetic href="{root}contact.html">Book a consultation</a>
-    </div>
+    <a class="footer__brand" href="{root}index.html"><b>SERWAT AHMED</b><span>{SITE['brokerage']}, {SITE['brokerage_type']}</span></a>
     <div class="footer__cols">
-      <div><h2>Serwat Ahmed</h2><p class="muted" style="max-width:38ch">{SITE['title']} with {SITE['brokerage']}, {SITE['brokerage_type']}. {SITE['years']} years of resale, pre-construction, leasing and commercial real estate across the GTA. Service in English, Urdu and Hindi.</p>
-        <ul><li><a href="{tel()}">{SITE['phone']}</a></li>{mail("<li>", "") + "</li>" if SITE["email"] else ""}{social}</ul></div>
-      <div><h2>Communities</h2><ul>{comm}<li><a href="{root}communities.html">All GTA communities</a></li></ul></div>
-      <div><h2>Explore</h2><ul><li><a href="{root}buy.html">Buying</a></li><li><a href="{root}sell.html">Selling</a></li><li><a href="{root}lease.html">Leasing</a></li><li><a href="{root}pre-construction.html">Pre-construction</a></li><li><a href="{root}commercial.html">Commercial</a></li><li><a href="{root}sell.html#valuation">Home valuation</a></li><li><a href="{root}listings.html">Listings</a></li><li><a href="{root}about.html">About</a></li></ul></div>
-      <div><h2>Brokerage</h2><p class="muted small">{SITE['brokerage']}, {SITE['brokerage_type']}<br>{SITE['brokerage_address']}</p><p class="muted small">{SITE['name']}, {SITE['title']}</p></div>
+      <div><h2>Serwat Ahmed</h2><p class="muted">{SITE['title']}<br>{SITE['years']} years serving the GTA<br>English, Urdu and Hindi</p></div>
+      <div><h2>Location</h2><p class="muted">{SITE['brokerage']}, {SITE['brokerage_type']}<br>{SITE['brokerage_address']}</p></div>
+      <div><h2>Contact</h2><ul><li><a href="{tel()}">{SITE['phone']}</a></li>{mail("<li>", "") + "</li>" if SITE["email"] else ""}{social}<li><a href="{root}contact.html">Book a consultation</a></li></ul></div>
+      <div><h2>Explore</h2><ul><li><a href="{root}listings.html">Properties</a></li><li><a href="{root}communities.html">Communities</a></li><li><a href="{root}services.html">Services</a></li><li><a href="{root}sell.html#valuation">Home valuation</a></li><li><a href="{root}about.html">About Serwat</a></li></ul></div>
     </div>
-    <div class="footer__word" aria-hidden="true">Serwat Ahmed</div>
     <div class="footer__legal">
       <p>&copy; <span data-year>{date.today().year}</span> {SITE['name']}, {SITE['title']}, {SITE['brokerage']}, {SITE['brokerage_type']}. Not intended to solicit buyers or sellers currently under contract.</p>
-      <p>The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA. Photography on this site is illustrative.</p>
+      <p>The trademarks REALTOR®, REALTORS® and the REALTOR® logo are controlled by The Canadian Real Estate Association (CREA) and identify real estate professionals who are members of CREA. The trademarks MLS®, Multiple Listing Service® and the associated logos are owned by CREA and identify the quality of services provided by real estate professionals who are members of CREA. Photography is illustrative.</p>
       <p><a href="{root}privacy.html">Privacy policy</a></p>
     </div>
   </div>
@@ -300,121 +293,109 @@ def faq_html(faqs):
 
 # ------------------------------------------------------------------ pages
 def build_home():
-    chapters = ["Welcome", "Serwat", "By the numbers", "Services", "Communities", "Team", "Listings", "Contact"]
-    rail = '<ol class="rail" aria-label="Chapters">' + "".join(f'<li><a href="#ch{i+1}"><span class="rail__label">{n}</span><span class="rail__num">{i+1:02d}</span></a></li>' for i, n in enumerate(chapters)) + "</ol>"
-    slides = [("sky_dusk", "Toronto skyline and CN Tower at dusk"), ("villa", "Modern luxury home with pool"), ("living", "Bright luxury living room with fireplace"), ("sky_lake", "Toronto skyline across Lake Ontario")]
-    slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2000, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
+    slides = [("sky_dusk", "Toronto skyline and CN Tower at dusk"), ("villa", "Modern luxury home with pool"), ("house_night", "Contemporary home lit at night"), ("sky_lake", "Toronto skyline across Lake Ontario")]
+    slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2400, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
     dots = "".join(f'<button type="button" aria-label="Show photo {i+1}"{" class=\"active\"" if i == 0 else ""}></button>' for i in range(len(slides)))
-    statement = ("For eighteen years, Serwat Ahmed has helped families, investors and business owners across the Greater Toronto Area find their place. "
-                 "Resale, pre-construction, leasing and commercial, handled with honesty, patience and a trusted team at every step.")
-    words = "".join(f'<span class="w">{w}</span> ' for w in statement.split())
-    figures = [("18", "Years in real estate across the GTA"), ("4", "Years as a top producer in Durham Region, 2020 to 2023"), ("3", "Languages: English, Urdu and Hindi"), ("5", "Regions served: Toronto, Peel, York, Durham and Halton")]
-    fig_html = "".join(f'<div class="figure" data-fade style="--d:{i*0.12:.2f}s"><div class="figure__n" data-count="{n}">{n}</div><p class="figure__l">{l}</p></div>' for i, (n, l) in enumerate(figures))
-    svc_imgs = ["house_modern", "house_night", "lounge", "sky_night", "lobby"]
-    svc_bg = "".join(f'<img src="{img(k, 2000)}" alt="" loading="lazy"{" class=\"active\"" if i == 0 else ""}>' for i, k in enumerate(svc_imgs))
-    svc_list = "".join(f'<li><a href="{h}" data-svc="{i}" data-cursor="Explore"><span class="n">{i+1:02d}</span><span class="t">{n}</span><span class="d">{d}</span></a></li>' for i, (n, h, d) in enumerate(SERVICES))
-    places = [("toronto-downtown", "sky_dusk"), ("toronto-midtown", "house_stone"), ("mississauga", "house_modern"), ("oakville", "villa"), ("vaughan", "house_pool"), ("markham", "house_trees"), ("richmond-hill", "house_night"), ("pickering", "sky_lake"), ("whitby", "house_green"), ("burlington", "living")]
-    place_html = "".join(f'<a class="place" href="communities/{s}.html" data-cursor="View">{pic(k, BY_SLUG[s]["name"], 900)}<div class="place__t"><h3>{BY_SLUG[s]["name"]}</h3><p>{BY_SLUG[s]["short"]}</p></div></a>' for s, k in places)
-    marquee_names = ["Toronto", "Mississauga", "Oakville", "Vaughan", "Markham", "Richmond Hill", "Brampton", "Pickering", "Ajax", "Whitby", "Oshawa", "Burlington", "Milton", "King", "Aurora", "Newmarket"]
-    mq = "".join(f"<span>{n}</span>" for n in marquee_names)
+    figures = [("18", "years in GTA real estate"), ("4×", "top producer in Durham Region, 2020 to 2023"), ("3", "languages: English, Urdu and Hindi"), ("5", "regions: Toronto, Peel, York, Durham, Halton")]
+    fig_html = "".join(f'<div class="figure" data-fade style="--d:{i*0.12:.2f}s"><div class="figure__n">{n}</div><p class="figure__l">{l}</p></div>' for i, (n, l) in enumerate(figures))
+    feats = [("villa", "Detached home near Old Oakville", "Oakville", "$2,895,000"), ("house_stone", "Family home in Unionville", "Markham", "$1,789,000"), ("house_pool", "Estate property near King City", "King", "$3,450,000"), ("living", "Two bedroom suite at Yonge and Eglinton", "Toronto", "$869,000")]
+    feat_html = "".join(f'<div class="feature__slide{" active" if i == 0 else ""}">{pic(k, n, 2400)}</div>' for i, (k, n, c, p) in enumerate(feats))
+    feat_data = json.dumps([{"n": n, "c": c, "p": p, "id": f"sample-{[1,4,6,3][i]}"} for i, (k, n, c, p) in enumerate(feats)])
+    tiles = [("toronto-midtown", "Midtown Toronto", "house_stone"), ("toronto-north-york", "North York", "villa"), ("oakville", "Oakville", "house_pool"), ("vaughan", "Vaughan", "house_modern"), ("markham", "Markham", "house_trees"), ("richmond-hill", "Richmond Hill", "house_night"), ("pickering", "Pickering", "sky_lake"), ("whitby", "Whitby", "house_green")]
+    tile_html = "".join(f'<a class="tile" href="communities/{s}.html">{pic(k, n, 900)}<span>{n}</span></a>' for s, n, k in tiles)
+    svc_mini = "".join(f'<li><a href="{h}"><span>{n}</span><span aria-hidden="true">+</span></a></li>' for n, h, d in SERVICES)
 
-    body = f"""{rail}
-<div class="deck-progress" aria-hidden="true"></div>
-<div class="deck-hint" aria-hidden="true">Scroll</div>
-
-<section class="chapter hero on-img" id="ch1" data-chapter data-theme="dark" aria-label="Welcome">
+    body = f"""<section class="chapter hero on-img" id="ch1" data-chapter data-theme="dark" aria-label="Welcome">
   <div class="hero__slides" data-slides>{slide_html}</div>
   <div class="wrap hero__inner">
-    <p class="caps hero__eyebrow" data-fade>{SITE['role']} &nbsp; {SITE['brokerage']}, {SITE['brokerage_type']}</p>
-    <h1 class="t-mega" data-split>Serwat<br>Ahmed</h1>
-    <div class="hero__row">
-      <p data-fade style="--d:.6s">Luxury and family real estate across the Greater Toronto Area. Buying, selling, leasing, pre-construction and commercial, guided by {SITE['years']} years of experience.</p>
-      <div data-fade style="--d:.8s">
-        <div class="btn-row" style="margin-top:0"><a class="btn btn--solid" data-magnetic href="listings.html">Explore properties</a><a class="btn" data-magnetic href="sell.html#valuation">Value my home</a></div>
-        <div class="hero__dots" style="margin-top:1.6rem" data-dots>{dots}</div>
-      </div>
+    <p class="eyebrow" data-fade>GTA real estate since 2008</p>
+    <h1 class="t-mega" data-split>Serwat Ahmed</h1>
+    <p class="hero__sub" data-fade style="--d:.5s">Buying, selling, leasing, pre-construction and commercial real estate across the Greater Toronto Area.</p>
+    <div class="btn-row" data-fade style="--d:.7s"><a class="btn" href="listings.html">View properties</a><a class="btn" href="sell.html#valuation">Home valuation</a></div>
+    <div class="hero__dots" data-dots data-fade style="--d:.9s">{dots}</div>
+  </div>
+  <div class="deck-hint" aria-hidden="true">Scroll</div>
+</section>
+
+<section class="intro" id="ch2" data-theme="light" aria-label="About Serwat">
+  <div class="intro__txt">
+    <h2 class="t-1" data-split>Serwat Ahmed: eighteen years serving the GTA</h2>
+    <p class="lede" data-fade>With {SITE['years']} years of experience in resale, pre-construction, leasing and commercial real estate, Serwat has helped families, investors and business owners in every corner of the Greater Toronto Area. A four time top producer in Durham Region, Serwat brings honest advice, sharp negotiation and a trusted team to every move.</p>
+    <div class="btn-row" data-fade><a class="btn" href="about.html">Learn more</a></div>
+  </div>
+  <div class="img-reveal intro__img">{pic("chaise", "Elegant interior by a window", 1400)}</div>
+</section>
+
+<section class="section dark" id="ch3" data-theme="dark" aria-label="By the numbers">
+  <div class="wrap"><div class="figures">{fig_html}</div></div>
+</section>
+
+<section class="feature" id="ch4" data-theme="dark" aria-label="Featured properties" data-feature='{feat_data}'>
+  {feat_html}
+  <button class="feature__nav feature__nav--prev" type="button" aria-label="Previous property"></button>
+  <button class="feature__nav feature__nav--next" type="button" aria-label="Next property"></button>
+  <div class="feature__cap">
+    <div><p class="eyebrow" style="margin:0">Featured property <span class="feature__tag">Sample preview</span></p><h3 data-feat-name>{feats[0][1]}</h3><p class="ital" data-feat-meta>{feats[0][2]}, {feats[0][3]}</p></div>
+    <a class="btn" href="listings.html" data-feat-link>View all properties</a>
+  </div>
+</section>
+
+<section class="panels" id="ch5" aria-label="Valuation and buying" data-theme="dark">
+  <a class="panel" href="sell.html#valuation">{pic("house_modern", "Modern GTA home", 1400)}<h2 class="t-2">Complimentary home evaluation</h2><p class="ital">Find out what your home is really worth.</p><span class="btn">Get my home value</span></a>
+  <a class="panel" href="buy.html">{pic("house_trees", "Family home among trees", 1400)}<h2 class="t-2">Buying a home?</h2><p class="ital">Early access to the right homes, and an expert at your side.</p><span class="btn">Start my search</span></a>
+</section>
+
+<section class="section dark" id="ch6" data-theme="dark" aria-label="Services">
+  <div class="wrap framed">
+    <div class="img-reveal framed__img">{pic("lounge", "Luxury living room", 1400)}</div>
+    <div class="framed__box">
+      <h2 class="t-2" data-split>Every kind of move</h2>
+      <p class="lede" data-fade style="color:rgba(255,255,255,.82)">From a first condominium to an investment property or a storefront for your business, Serwat handles each one with the same care.</p>
+      <ul class="svc-mini" data-fade>{svc_mini}</ul>
     </div>
   </div>
 </section>
 
-<section class="chapter statement" id="ch2" data-chapter data-theme="light" aria-label="Serwat">
-  <div class="wrap statement__grid">
-    <div>
-      <p class="caps muted" data-fade style="margin-bottom:2.4rem">Meet Serwat</p>
-      <p class="statement__text" data-scrub>{words}</p>
-      <div class="statement__sig" data-fade><a class="arrow-link caps" href="about.html">Read Serwat's story</a></div>
-    </div>
-    <div class="img-reveal statement__img">{pic("chaise", "Elegant interior with a chaise by the window", 1000)}</div>
+<section aria-label="Communities" data-theme="light" id="ch7">
+  <div class="comm-grid">
+    <div class="tile tile--bronze"><div><h2 class="t-2">Communities</h2><div class="btn-row"><a class="btn" href="communities.html">View all</a></div></div></div>
+    {tile_html}
   </div>
 </section>
 
-<section class="chapter dark" id="ch3" data-chapter data-theme="dark" aria-label="By the numbers" style="display:flex;align-items:center">
-  <div class="wrap" style="padding-top:7rem;padding-bottom:6rem">
-    <h2 class="t-1" data-split style="max-width:14ch;margin-bottom:clamp(3rem,7vw,6rem)">A record built one client at a time.</h2>
-    <div class="figures">{fig_html}</div>
+<section class="section ivory" id="ch8" data-theme="light" aria-label="Team">
+  <div class="wrap center">
+    <h2 class="t-1" data-split>A trusted team, offer to keys</h2>
+    <p class="lede" data-fade style="margin-top:1.6rem">Serwat's close team of professionals helps every buyer and seller complete their transaction smoothly.</p>
+    <ul class="roles" data-fade>
+      <li>Mortgage advisor<span>Pre-approval and financing</span></li>
+      <li>Real estate lawyer<span>Agreements and closing</span></li>
+      <li>Home inspectors<span>Condition and peace of mind</span></li>
+      <li>Professional stager<span>Presentation that sells</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="chapter services" id="ch4" data-chapter data-theme="dark" aria-label="Services">
-  <div class="services__bg" data-svc-bg>{svc_bg}</div>
-  <div class="wrap services__in">
-    <p class="caps" data-fade style="opacity:.8">What Serwat does</p>
-    <h2 class="t-1" data-split style="margin-top:1.4rem">Every kind of move.</h2>
-    <ul class="svc-list">{svc_list}</ul>
-  </div>
-</section>
-
-<section class="chapter hscroll" id="ch5" data-chapter data-theme="light" aria-label="Communities">
-  <div class="hscroll__sticky">
-    <div class="wrap hscroll__head" style="padding-top:5.5rem">
-      <h2 class="t-2" data-split>The GTA, neighbourhood by neighbourhood.</h2>
-      <a class="arrow-link caps" href="communities.html">All 31 communities</a>
-    </div>
-    <div class="hscroll__track">{place_html}</div>
-    <div class="hscroll__bar" aria-hidden="true"><i></i></div>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="marquee__track">{mq}{mq}</div></div>
-
-<section class="chapter bone" id="ch6" data-chapter data-theme="light" aria-label="Team">
-  <div class="team">
-    <div class="img-reveal team__img">{pic("pendants", "Warm modern interior with pendant lights", 1400)}</div>
-    <div class="team__txt">
-      <p class="caps muted" data-fade>Your team</p>
-      <h2 class="t-2" data-split style="margin-top:1.4rem">Everyone you need, from offer to keys.</h2>
-      <p class="muted" data-fade style="margin-top:1.6rem">Serwat works with a close team of trusted professionals who help every buyer and seller complete their transaction smoothly.</p>
-      <ul class="roles" data-fade>
-        <li>Mortgage advisor <span>Pre-approval and financing</span></li>
-        <li>Real estate lawyer <span>Agreements and closing</span></li>
-        <li>Home inspectors <span>Condition and peace of mind</span></li>
-        <li>Professional stager <span>Presentation that sells</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="chapter section" id="ch7" data-chapter data-theme="light" aria-label="Listings">
+<section class="section" id="ch9" data-theme="light" aria-label="Properties">
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3.4rem">
-      <h2 class="t-1" data-split>Featured properties.</h2>
-      <a class="arrow-link caps" href="listings.html">View all listings</a>
-    </div>
+    <div class="center" style="margin-bottom:3.4rem"><h2 class="t-1" data-split>Properties</h2><p class="lede" data-fade style="margin-top:1.2rem">A selection of homes across the GTA.</p></div>
     <div class="cards" data-listings='{{"limit":3}}'></div>
-    <p class="mls-note" data-mls-note>Live listings from the Toronto Regional Real Estate Board are being connected. The homes above are sample previews of how listings will appear.</p>
+    <p class="mls-note center" data-mls-note>Live listings from the Toronto Regional Real Estate Board are being connected. The homes above are sample previews.</p>
   </div>
 </section>
 
-<section class="chapter closing on-img" id="ch8" data-chapter data-theme="dark" aria-label="Contact">
-  <div class="closing__bg">{pic("house_night", "Modern home lit at night", 2000)}</div>
-  <div class="wrap split">
-    <div>
-      <p class="caps" data-fade style="opacity:.8">Private consultation</p>
-      <h2 class="t-1" data-split style="margin-top:1.4rem">Let's talk about your next move.</h2>
-      <p class="lede" data-fade style="margin-top:1.8rem;color:rgba(255,255,255,.8)">Buying, selling, leasing or investing, a conversation with Serwat costs nothing and commits you to nothing.</p>
-      <p data-fade style="margin-top:2.4rem;font-family:var(--f-display);font-size:1.8rem;line-height:1.5"><a class="link" href="{tel()}">{SITE['phone']}</a>{mail("<br>", "link")}</p>
+<section class="work on-img" id="ch10" data-theme="dark" aria-label="Work with Serwat">
+  <div class="work__bg">{pic("sky_night", "Toronto skyline at night", 2400)}</div>
+  <div class="work__grid">
+    <div class="work__bronze" data-fade>
+      <h2 class="t-2">Work with Serwat</h2>
+      <p class="ital">Honest advice, sharp negotiation and personal service, in English, Urdu or Hindi.</p>
+      <p class="ital">Call or text <a class="link" href="{tel()}">{SITE['phone']}</a></p>
     </div>
-    <div data-fade style="--d:.3s">{contact_form("Home page")}</div>
+    <div class="work__box" data-fade style="--d:.2s">
+      <h2 class="t-3" style="margin-bottom:1.6rem">Book a private consultation</h2>
+      {contact_form("Home page")}
+    </div>
   </div>
 </section>"""
     website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{SITE['name']} Real Estate", "url": SITE["url"] + "/"}

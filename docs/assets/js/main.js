@@ -344,6 +344,25 @@
     });
   }
 
+
+  /* ---------- Featured property slider ---------- */
+  const feat = $("[data-feature]");
+  if (feat) {
+    const data = JSON.parse(feat.dataset.feature);
+    const sl = $$(".feature__slide", feat);
+    const nm = $("[data-feat-name]", feat), meta = $("[data-feat-meta]", feat);
+    let fi = 0, ft;
+    const showF = (i) => {
+      fi = (i + sl.length) % sl.length;
+      sl.forEach((s, j) => s.classList.toggle("active", j === fi));
+      nm.textContent = data[fi].n; meta.textContent = `${data[fi].c}, ${data[fi].p}`;
+    };
+    const auto = () => { clearInterval(ft); if (!reduce) ft = setInterval(() => showF(fi + 1), 7000); };
+    $(".feature__nav--next", feat).addEventListener("click", () => { showF(fi + 1); auto(); });
+    $(".feature__nav--prev", feat).addEventListener("click", () => { showF(fi - 1); auto(); });
+    auto();
+  }
+
   /* ---------- Year ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();
