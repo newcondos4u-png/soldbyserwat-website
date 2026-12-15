@@ -205,7 +205,8 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE['url']}/assets/img/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{SITE['url']}/assets/img/og-image.png">
-<meta name="theme-color" content="#0f2529">
+<meta name="theme-color" content="#1c1c1c">
+<meta name="msvalidate.01" content="B7E7F9EF1E65EF26908020F208C7C1C0">
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="{root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
