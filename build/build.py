@@ -301,7 +301,7 @@ def build_home():
     feats = [("villa", "Detached home near Old Oakville", "Oakville", "$2,895,000"), ("house_stone", "Family home in Unionville", "Markham", "$1,789,000"), ("house_pool", "Estate property near King City", "King", "$3,450,000"), ("living", "Two bedroom suite at Yonge and Eglinton", "Toronto", "$869,000")]
     feat_html = "".join(f'<div class="feature__slide{" active" if i == 0 else ""}">{pic(k, n, 2400)}</div>' for i, (k, n, c, p) in enumerate(feats))
     feat_data = json.dumps([{"n": n, "c": c, "p": p, "id": f"sample-{[1,4,6,3][i]}"} for i, (k, n, c, p) in enumerate(feats)])
-    tiles = [("toronto-midtown", "Midtown Toronto", "house_stone"), ("toronto-north-york", "North York", "villa"), ("oakville", "Oakville", "house_pool"), ("vaughan", "Vaughan", "house_modern"), ("markham", "Markham", "house_trees"), ("richmond-hill", "Richmond Hill", "house_night"), ("pickering", "Pickering", "sky_lake"), ("whitby", "Whitby", "house_green")]
+    tiles = [("toronto-midtown", "Midtown Toronto", "house_stone"), ("toronto-north-york", "North York", "villa"), ("oakville", "Oakville", "house_pool"), ("vaughan", "Vaughan", "house_modern"), ("markham", "Markham", "house_trees"), ("richmond-hill", "Richmond Hill", "house_night"), ("pickering", "Pickering", "living"), ("whitby", "Whitby", "house_green")]
     tile_html = "".join(f'<a class="tile" href="communities/{s}.html">{pic(k, n, 900)}<span>{n}</span></a>' for s, n, k in tiles)
     svc_mini = "".join(f'<li><a href="{h}"><span>{n}</span><span aria-hidden="true">+</span></a></li>' for n, h, d in SERVICES)
 

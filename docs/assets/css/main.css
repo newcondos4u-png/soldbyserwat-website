@@ -371,3 +371,11 @@ p { margin: 0 0 1.1em; max-width: 66ch; }
 .hero .btn-row { justify-content: center; }
 .intro .t-1 { font-size: clamp(1.4rem, 2.6vw, 2.3rem); }
 @media (max-width: 700px) { .brand__name { font-size: 1rem; letter-spacing: .22em; } .brand::before { width: 32px; height: 38px; font-size: 1rem; } .brand__sub { font-size: .5rem; } .hero .btn-row { flex-direction: column; align-items: center; } }
+/* Readability over real photography */
+.hero::after { background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.5) 50%, rgba(0,0,0,.6)); }
+.hero__inner, .panel, .tile span, .feature__cap, .phero .wrap { text-shadow: 0 1px 18px rgba(0,0,0,.45); }
+.panel::after { background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.25) 60%); }
+.tile::after { background: rgba(0,0,0,.42); }
+.tile:hover::after { background: rgba(0,0,0,.55); }
+.feature__slide::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(0,0,0,.72)); }
+.phero::after { background: rgba(0,0,0,.5); }
