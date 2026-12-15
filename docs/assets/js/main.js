@@ -363,6 +363,18 @@
     auto();
   }
 
+
+  /* ---------- Lead tracking for Google Analytics ---------- */
+  const track = (name, params) => { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (_) {} };
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a");
+    if (!a) return;
+    const h = a.getAttribute("href") || "";
+    if (h.startsWith("tel:")) track("phone_click", { link_url: h });
+    else if (h.startsWith("mailto:")) track("email_click", { link_url: h });
+  });
+  $$("form[data-form]").forEach((f) => f.addEventListener("submit", () => { if (f.checkValidity()) track("generate_lead", { form_name: f.dataset.form }); }));
+
   /* ---------- Year ---------- */
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 })();

@@ -195,6 +195,8 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <html lang="en-CA" class="no-js" data-root="{root}">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1RZN0P2BSK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-1RZN0P2BSK');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 {'<meta name="claude:search" content="A luxury real estate website for a GTA REALTOR, presented as a scrolling chapter deck with a self drawing Toronto skyline. Visitors browse listings, explore neighbourhood guides for Toronto, Peel, York, Durham and Halton, and request a home valuation. Deep lake teal with verdigris line art and a high contrast serif."> ' if is_home else ''}<meta name="description" content="{esc(desc)}">
@@ -689,7 +691,7 @@ def build_privacy():
 <h3>What is collected</h3><p>When you submit a form on this website, we collect the information you choose to provide, such as your name, email address, phone number, property address and message.</p>
 <h3>How it is used</h3><p>Your information is used only to respond to your enquiry and to provide the real estate services you request. It is never sold. It may be shared with {SITE['brokerage']} as required for record keeping under Ontario real estate regulations.</p>
 <h3>Consent and your choices</h3><p>By submitting a form you consent to being contacted about your enquiry. You may withdraw consent or ask to see, correct or delete your information at any time by contacting {SITE['name']} at {SITE['phone']}{mail(" or ", "link")}.</p>
-<h3>Cookies and analytics</h3><p>This website may use basic analytics to understand how visitors use the site. These tools do not identify you personally.</p>
+<h3>Cookies and analytics</h3><p>This website uses Google Analytics to understand how visitors find and use the site, such as which pages are viewed and how long visits last. Google Analytics uses cookies and collects information such as your approximate location, device and browser. It does not give us your name or contact details. You can opt out at any time with the <a class="link" href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt out browser add on</a> or by blocking cookies in your browser.</p>
 <h3>Listing data</h3><p>Listing information is provided by the Toronto Regional Real Estate Board and is deemed reliable but not guaranteed. It is intended for consumers' personal, non commercial use and may not be used for any purpose other than identifying properties consumers may be interested in purchasing.</p>
 <h3>Questions</h3><p>Contact {SITE['name']} at {SITE['phone']}{mail(" or ", "link")}.</p>
 </div></section>'''
