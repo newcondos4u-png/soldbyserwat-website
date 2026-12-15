@@ -13,7 +13,7 @@ SITE = {
     "role": "REALTOR®",
     "title": "Sales Representative",
     "languages": ["English", "Urdu", "Hindi"],
-    "years": 18,
+    "years": "over 15",
     "phone": "647-567-5786",
     "email": os.environ.get("SITE_EMAIL", ""),  # set SITE_EMAIL before building to show an email address
     "brokerage": "The Agency",
@@ -249,7 +249,7 @@ def footer(root):
   <div class="wrap">
     <a class="footer__brand" href="{root}index.html"><b>SERWAT AHMED</b><span>{SITE['brokerage']}, {SITE['brokerage_type']}</span></a>
     <div class="footer__cols">
-      <div><h2>Serwat Ahmed</h2><p class="muted">{SITE['title']}<br>{SITE['years']} years serving the GTA<br>English, Urdu and Hindi</p></div>
+      <div><h2>Serwat Ahmed</h2><p class="muted">{SITE['title']}<br>Over 15 years serving the GTA<br>English, Urdu and Hindi</p></div>
       <div><h2>Location</h2><p class="muted">{SITE['brokerage']}, {SITE['brokerage_type']}<br>{SITE['brokerage_address']}</p></div>
       <div><h2>Contact</h2><ul><li><a href="{tel()}">{SITE['phone']}</a></li>{mail("<li>", "") + "</li>" if SITE["email"] else ""}{social}<li><a href="{root}contact.html">Book a consultation</a></li></ul></div>
       <div><h2>Explore</h2><ul><li><a href="{root}listings.html">Properties</a></li><li><a href="{root}communities.html">Communities</a></li><li><a href="{root}services.html">Services</a></li><li><a href="{root}sell.html#valuation">Home valuation</a></li><li><a href="{root}about.html">About Serwat</a></li></ul></div>
@@ -301,7 +301,7 @@ def build_home():
     slides = [("house_night", "Contemporary luxury home lit at night"), ("house_stone", "Stone luxury home at dusk"), ("villa", "Modern luxury home with pool"), ("house_pool", "Luxury home with infinity pool")]
     slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2400, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
     dots = "".join(f'<button type="button" aria-label="Show photo {i+1}"{" class=\"active\"" if i == 0 else ""}></button>' for i in range(len(slides)))
-    figures = [("18", "years in GTA real estate"), ("4×", "top producer in Durham Region, 2020 to 2023"), ("3", "languages: English, Urdu and Hindi"), ("5", "regions: Toronto, Peel, York, Durham, Halton")]
+    figures = [("15+", "years in GTA real estate"), ("4×", "top producer in Durham Region, 2020 to 2023"), ("3", "languages: English, Urdu and Hindi"), ("5", "regions: Toronto, Peel, York, Durham, Halton")]
     fig_html = "".join(f'<div class="figure" data-fade style="--d:{i*0.12:.2f}s"><div class="figure__n">{n}</div><p class="figure__l">{l}</p></div>' for i, (n, l) in enumerate(figures))
     feats = [("villa", "Detached home near Old Oakville", "Oakville", "$2,895,000"), ("house_stone", "Family home in Unionville", "Markham", "$1,789,000"), ("house_pool", "Estate property near King City", "King", "$3,450,000"), ("living", "Two bedroom suite at Yonge and Eglinton", "Toronto", "$869,000")]
     feat_html = "".join(f'<div class="feature__slide{" active" if i == 0 else ""}">{pic(k, n, 2400)}</div>' for i, (k, n, c, p) in enumerate(feats))
@@ -313,7 +313,7 @@ def build_home():
     body = f"""<section class="chapter hero on-img" id="ch1" data-chapter data-theme="dark" aria-label="Welcome">
   <div class="hero__slides" data-slides>{slide_html}</div>
   <div class="wrap hero__inner">
-    <p class="eyebrow" data-fade>GTA real estate since 2008</p>
+    <p class="eyebrow" data-fade>Luxury GTA real estate</p>
     <h1 class="t-mega" data-split>Serwat Ahmed</h1>
     <p class="hero__sub" data-fade style="--d:.5s">Buying, selling, leasing, pre-construction and commercial real estate across the Greater Toronto Area.</p>
     <div class="btn-row" data-fade style="--d:.7s"><a class="btn" href="listings.html">View properties</a><a class="btn" href="sell.html#valuation">Home valuation</a></div>
@@ -324,8 +324,8 @@ def build_home():
 
 <section class="intro" id="ch2" data-theme="light" aria-label="About Serwat">
   <div class="intro__txt">
-    <h2 class="t-1" data-split>Serwat Ahmed: eighteen years serving the GTA</h2>
-    <p class="lede" data-fade>With {SITE['years']} years of experience in resale, pre-construction, leasing and commercial real estate, Serwat has helped families, investors and business owners in every corner of the Greater Toronto Area. A four time top producer in Durham Region, Serwat brings honest advice, sharp negotiation and a trusted team to every move.</p>
+    <h2 class="t-1" data-split>Serwat Ahmed: over fifteen years serving the GTA</h2>
+    <p class="lede" data-fade>With over 15 years of experience in resale, pre-construction, leasing and commercial real estate, Serwat has helped families, investors and business owners in every corner of the Greater Toronto Area. A four time top producer in Durham Region, Serwat brings honest advice, sharp negotiation and a trusted team to every move.</p>
     <div class="btn-row" data-fade><a class="btn" href="about.html">Learn more</a></div>
   </div>
   <div class="img-reveal intro__img"><img src="assets/img/serwat-ahmed.jpg?v={VER}" alt="Serwat Ahmed, GTA REALTOR with The Agency, Brokerage" loading="lazy" style="object-position:50% 20%"></div>
@@ -409,7 +409,7 @@ def build_home():
                 body, lds=[website_ld], is_home=True, extra_js='<script src="assets/js/mls.js" defer></script>')
 
 def build_about():
-    body = phero(f"Eighteen years of helping the GTA move.", f"Meet {SITE['name']}, a {SITE['title']} with {SITE['brokerage']}, {SITE['brokerage_type']}, serving buyers, sellers, landlords, tenants and investors across the Greater Toronto Area.", [("Home", "index.html"), ("About", None)], "sky_night") + f'''
+    body = phero(f"Over fifteen years of helping the GTA move.", f"Meet {SITE['name']}, a {SITE['title']} with {SITE['brokerage']}, {SITE['brokerage_type']}, serving buyers, sellers, landlords, tenants and investors across the Greater Toronto Area.", [("Home", "index.html"), ("About", None)], "sky_night") + f'''
 <section class="section" data-theme="light">
   <div class="wrap split">
     <div class="portrait" data-fade>
@@ -447,7 +447,7 @@ def build_about():
 </section>'''
     person = {"@context": "https://schema.org", "@type": "Person", "name": SITE["name"], "jobTitle": "Real Estate Sales Representative",
               "worksFor": {"@type": "Organization", "name": f"{SITE['brokerage']}, {SITE['brokerage_type']}", "address": SITE["brokerage_address"]}, "knowsLanguage": SITE["languages"], "url": SITE["url"] + "/about.html"}
-    return page("about.html", f"About {SITE['name']} | GTA REALTOR with {SITE['years']} Years of Experience",
+    return page("about.html", f"About {SITE['name']} | GTA REALTOR with Over 15 Years of Experience",
                 f"Meet {SITE['name']}, a GTA residential REALTOR with {SITE['years']} years of experience buying and selling homes across Toronto, Peel, York, Durham and Halton.",
                 body, lds=[person, crumbs_ld([("Home", "/"), ("About", "/about.html")])], active="about.html")
 
@@ -491,11 +491,11 @@ def build_buy():
   <div class="wrap split"><h2 class="t-2" data-split>Buyer questions, answered.</h2>{faq_html(BUY_FAQ)}</div>
 </section>'''
     return page("buy.html", "Buying a Home in the GTA | Toronto Buyer Agent | Serwat Ahmed",
-                "Buy a home in Toronto or anywhere in the GTA with Serwat Ahmed, a REALTOR with 18 years of experience. First time buyers, move up buyers and relocation clients welcome.",
+                "Buy a home in Toronto or anywhere in the GTA with Serwat Ahmed, a REALTOR with over 15 years of experience. First time buyers, move up buyers and relocation clients welcome.",
                 body, lds=[faq_ld(BUY_FAQ), crumbs_ld([("Home", "/"), ("Buy", "/buy.html")])], active="buy.html")
 
 def build_sell():
-    body = phero("Sell for the strongest possible result.", "A pricing strategy grounded in evidence, a home presented beautifully, and negotiation shaped by eighteen years of experience.", [("Home", "index.html"), ("Sell", None)], "villa") + f'''
+    body = phero("Sell for the strongest possible result.", "A pricing strategy grounded in evidence, a home presented beautifully, and negotiation shaped by over fifteen years of experience.", [("Home", "index.html"), ("Sell", None)], "villa") + f'''
 <section class="section" data-theme="light">
   <div class="wrap split">
     <div><h2 class="t-2" data-split>What Serwat does for sellers.</h2></div>
@@ -518,7 +518,7 @@ def build_sell():
   <div class="wrap split"><h2 class="t-2" data-split>Seller questions, answered.</h2>{faq_html(SELL_FAQ)}</div>
 </section>'''
     return page("sell.html", "Sell Your Home in the GTA | Free Home Valuation | Serwat Ahmed",
-                "Sell your Toronto or GTA home with Serwat Ahmed. Request a free home valuation and get a pricing, staging and marketing plan from a REALTOR with 18 years of experience.",
+                "Sell your Toronto or GTA home with Serwat Ahmed. Request a free home valuation and get a pricing, staging and marketing plan from a REALTOR with over 15 years of experience.",
                 body, lds=[faq_ld(SELL_FAQ), crumbs_ld([("Home", "/"), ("Sell", "/sell.html")])], active="sell.html")
 
 def city_options():
@@ -764,10 +764,10 @@ def service_page(path, title, h1, lede, intro_h, intro, steps, faqs, desc, art="
 
 def build_services():
     rows = "".join(f'<li><a href="{h}"><span class="tn">{n}</span><span class="td">{d}</span></a></li>' for n, h, d in SERVICES)
-    body = phero("Real estate services across the GTA.", f"Resale, pre-construction, leasing and commercial. {SITE['years']} years of experience, a trusted team, and service in English, Urdu and Hindi.", [("Home", "index.html"), ("Services", None)], "house") + f"""
+    body = phero("Real estate services across the GTA.", f"Resale, pre-construction, leasing and commercial. Over 15 years of experience, a trusted team, and service in English, Urdu and Hindi.", [("Home", "index.html"), ("Services", None)], "house") + f"""
 <section class="section" data-theme="light"><div class="wrap"><ul class="towns">{rows}</ul></div></section>"""
     urls = [page("services.html", f"Real Estate Services in the GTA | Buy, Sell, Lease, Pre-construction, Commercial | {SITE['name']}",
-                 f"{SITE['name']} helps GTA clients buy, sell and lease resale, pre-construction and commercial property, with 18 years of experience and service in English, Urdu and Hindi.",
+                 f"{SITE['name']} helps GTA clients buy, sell and lease resale, pre-construction and commercial property, with over 15 years of experience and service in English, Urdu and Hindi.",
                  body, lds=[crumbs_ld([("Home", "/"), ("Services", "/services.html")])], active="services.html")]
     urls.append(service_page("lease.html", "Leasing", "Lease with confidence.",
         "Helping tenants find the right place and landlords find the right tenant, for homes, condominiums and commercial space across the GTA.",
@@ -776,7 +776,7 @@ def build_services():
          ("Search or market", "Tenants get early access to suitable listings. Landlords get professional photos, an MLS® System listing and organized showings."),
          ("Review applications", "Credit reports, employment and income verification and references reviewed carefully, so landlords choose with confidence."),
          ("Sign the lease", "The Ontario Standard Form of Lease prepared and explained, with deposits and key handover arranged.")],
-        LEASE_FAQ, f"Lease a home, condo or commercial space in Toronto and the GTA with {SITE['name']}. Help for tenants and landlords from a REALTOR with 18 years of experience.", "house"))
+        LEASE_FAQ, f"Lease a home, condo or commercial space in Toronto and the GTA with {SITE['name']}. Help for tenants and landlords from a REALTOR with over 15 years of experience.", "house"))
     urls.append(service_page("pre-construction.html", "Pre-construction", "Buy new, buy smart.",
         "New condominiums, townhomes and detached homes from GTA builders, with every agreement reviewed before you commit.",
         "Pre-construction, without the guesswork.", "Buying from a builder is different from buying resale. Serwat helps you compare projects, understand deposit schedules and review the agreement with your lawyer during the cooling off period.",
