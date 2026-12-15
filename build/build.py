@@ -56,6 +56,8 @@ REGION_IMG = {"toronto": ["sky_dusk", "sky_night", "sky_lake", "sky_pano", "sky_
 OUT = os.path.join(os.path.dirname(__file__), "..", "docs")
 esc = html.escape
 TODAY = date.today().isoformat()
+import time
+VER = str(int(time.time()))
 BY_SLUG = {c["slug"]: c for c in COMMUNITIES}
 
 # ------------------------------------------------------------------ art
@@ -207,7 +209,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <link rel="icon" href="{root}assets/img/favicon.svg" type="image/svg+xml"><link rel="manifest" href="{root}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{root}assets/css/main.css">
+<link rel="stylesheet" href="{root}assets/css/main.css?v={VER}">
 {ld}
 </head>
 <body>
@@ -228,7 +230,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 </main>
 {footer(root)}
 <script src="{root}assets/js/config.js"></script>
-<script src="{root}assets/js/main.js" defer></script>
+<script src="{root}assets/js/main.js?v={VER}" defer></script>
 {extra_js}
 </body>
 </html>'''
@@ -293,7 +295,7 @@ def faq_html(faqs):
 
 # ------------------------------------------------------------------ pages
 def build_home():
-    slides = [("sky_dusk", "Toronto skyline and CN Tower at dusk"), ("villa", "Modern luxury home with pool"), ("house_night", "Contemporary home lit at night"), ("sky_lake", "Toronto skyline across Lake Ontario")]
+    slides = [("sky_dusk", "Toronto skyline and CN Tower at dusk"), ("house_night", "Contemporary home lit at night"), ("sky_lake", "Toronto skyline across Lake Ontario at sunset"), ("house_stone", "Stone home at dusk")]
     slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2400, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
     dots = "".join(f'<button type="button" aria-label="Show photo {i+1}"{" class=\"active\"" if i == 0 else ""}></button>' for i in range(len(slides)))
     figures = [("18", "years in GTA real estate"), ("4×", "top producer in Durham Region, 2020 to 2023"), ("3", "languages: English, Urdu and Hindi"), ("5", "regions: Toronto, Peel, York, Durham, Halton")]
