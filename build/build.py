@@ -167,7 +167,7 @@ def agent_ld():
     return {
         "@context": "https://schema.org", "@type": "RealEstateAgent",
         "@id": SITE["url"] + "/#agent", "name": SITE["name"], "url": SITE["url"] + "/",
-        "image": SITE["url"] + "/assets/img/og-image.png", "telephone": "+1-" + SITE["phone"], **({"email": SITE["email"]} if SITE["email"] else {}), "knowsLanguage": SITE["languages"],
+        "image": SITE["url"] + "/assets/img/serwat-ahmed.jpg", "telephone": "+1-" + SITE["phone"], **({"email": SITE["email"]} if SITE["email"] else {}), "knowsLanguage": SITE["languages"],
         "description": f"{SITE['name']} is a GTA residential REALTOR with {SITE['years']} years of experience helping clients buy and sell homes across Toronto, Peel, York, Durham and Halton.",
         "areaServed": [{"@type": "City", "name": c["name"]} for c in COMMUNITIES if not c["slug"].startswith("toronto-")] + [{"@type": "City", "name": "Toronto"}],
         "address": {"@type": "PostalAddress", "streetAddress": SITE["brokerage_address"], "addressRegion": "ON", "addressCountry": "CA"},
@@ -325,7 +325,7 @@ def build_home():
     <p class="lede" data-fade>With {SITE['years']} years of experience in resale, pre-construction, leasing and commercial real estate, Serwat has helped families, investors and business owners in every corner of the Greater Toronto Area. A four time top producer in Durham Region, Serwat brings honest advice, sharp negotiation and a trusted team to every move.</p>
     <div class="btn-row" data-fade><a class="btn" href="about.html">Learn more</a></div>
   </div>
-  <div class="img-reveal intro__img">{pic("chaise", "Elegant interior by a window", 1400)}</div>
+  <div class="img-reveal intro__img"><img src="assets/img/serwat-ahmed.jpg" alt="Serwat Ahmed, GTA REALTOR with The Agency, Brokerage" loading="lazy" style="object-position:50% 20%"></div>
 </section>
 
 <section class="section dark" id="ch3" data-theme="dark" aria-label="By the numbers">

@@ -379,3 +379,6 @@ p { margin: 0 0 1.1em; max-width: 66ch; }
 .tile:hover::after { background: rgba(0,0,0,.55); }
 .feature__slide::after { background: linear-gradient(180deg, rgba(0,0,0,.05) 35%, rgba(0,0,0,.72)); }
 .phero::after { background: rgba(0,0,0,.5); }
+.intro__img { background: #e9e4dc; }
+@media (min-width: 901px) { .intro__img { min-height: 100vh; } }
+.portrait img { object-position: 50% 20%; }
