@@ -295,7 +295,7 @@ def faq_html(faqs):
 
 # ------------------------------------------------------------------ pages
 def build_home():
-    slides = [("sky_dusk", "Toronto skyline and CN Tower at dusk"), ("house_night", "Contemporary home lit at night"), ("sky_lake", "Toronto skyline across Lake Ontario at sunset"), ("house_stone", "Stone home at dusk")]
+    slides = [("house_night", "Contemporary luxury home lit at night"), ("house_stone", "Stone luxury home at dusk"), ("villa", "Modern luxury home with pool"), ("house_pool", "Luxury home with infinity pool")]
     slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2400, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
     dots = "".join(f'<button type="button" aria-label="Show photo {i+1}"{" class=\"active\"" if i == 0 else ""}></button>' for i in range(len(slides)))
     figures = [("18", "years in GTA real estate"), ("4×", "top producer in Durham Region, 2020 to 2023"), ("3", "languages: English, Urdu and Hindi"), ("5", "regions: Toronto, Peel, York, Durham, Halton")]
