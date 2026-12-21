@@ -19,7 +19,7 @@ run_worker_first = ["/api/*", "/homes/*", "/homes-for-sale/*", "/homes-for-rent/
 [[d1_databases]]
 binding = "DB"
 database_name = "soldbyserwat"
-database_id = "REPLACE_WITH_D1_ID"
+database_id = "7f559103-76a7-4b5a-a941-3eef3bf25ac0"
 
 [triggers]
 crons = ["7 * * * *"]
