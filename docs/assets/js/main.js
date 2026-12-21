@@ -15,6 +15,7 @@
     requestAnimationFrame(() => requestAnimationFrame(reveal));
   });
   document.addEventListener("click", (e) => {
+    if (e.defaultPrevented) return;
     const a = e.target.closest("a");
     if (!a || !curtain || reduce) return;
     const href = a.getAttribute("href");
@@ -269,9 +270,9 @@
       if (cfg.FORM_ENDPOINT) {
         status.textContent = "Sending your message...";
         try {
-          fd.append("_subject", subject);
+          fd.append("_subject", subject); fd.append("_page", location.href);
           const res = await fetch(cfg.FORM_ENDPOINT, { method: "POST", body: fd, headers: { Accept: "application/json" } });
-          if (!res.ok) throw new Error(res.status);
+          if (!res.ok) { const j = await res.json().catch(() => ({})); throw new Error(j.error || res.status); }
           form.reset();
           status.textContent = "Thank you. Serwat will be in touch within one business day.";
         } catch (_) {
@@ -348,21 +349,21 @@
   /* ---------- Featured property slider ---------- */
   const feat = $("[data-feature]");
   if (feat) {
-    const data = JSON.parse(feat.dataset.feature);
-    const sl = $$(".feature__slide", feat);
-    const nm = $("[data-feat-name]", feat), meta = $("[data-feat-meta]", feat);
-    let fi = 0, ft;
+    let data = JSON.parse(feat.dataset.feature);
+    let sl = $$(".feature__slide", feat);
+    const nm = $("[data-feat-name]", feat), meta = $("[data-feat-meta]", feat), link = $("[data-feat-link]", feat);
+    let fi = 0, ft, live = false;
     const showF = (i) => {
       fi = (i + sl.length) % sl.length;
       sl.forEach((s, j) => s.classList.toggle("active", j === fi));
-      nm.textContent = data[fi].n; meta.textContent = `${data[fi].c}, ${data[fi].p}`;
+      if (live && data[fi]) { nm.textContent = data[fi].n; meta.textContent = `${data[fi].p}, ${data[fi].c}`; if (link && data[fi].href) { link.href = data[fi].href; link.textContent = "View this home"; } }
     };
     const auto = () => { clearInterval(ft); if (!reduce) ft = setInterval(() => showF(fi + 1), 7000); };
+    feat.addEventListener("feature:update", () => { data = JSON.parse(feat.dataset.feature); sl = $$(".feature__slide", feat); live = true; showF(0); auto(); });
     $(".feature__nav--next", feat).addEventListener("click", () => { showF(fi + 1); auto(); });
     $(".feature__nav--prev", feat).addEventListener("click", () => { showF(fi - 1); auto(); });
     auto();
   }
-
 
   /* ---------- Lead tracking for Google Analytics ---------- */
   const track = (name, params) => { try { if (window.gtag) window.gtag("event", name, params || {}); } catch (_) {} };

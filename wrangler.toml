@@ -1,0 +1,36 @@
+# Cloudflare Worker for soldbyserwat.com
+# Serves the website (docs/) and runs the listings, accounts and email-alert server (src/).
+# Secrets are NOT stored here. They are set in the Cloudflare dashboard:
+#   HOUSEME_KEY   HouseMe listings API key
+#   RESEND_KEY    Resend email API key
+#   LEAD_EMAIL    where new-member notifications are sent
+name = "soldbyserwat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./docs"
+binding = "ASSETS"
+not_found_handling = "none"
+html_handling = "none"
+run_worker_first = ["/api/*", "/homes/*", "/homes-for-sale/*", "/homes-for-rent/*", "/communities/*", "/sitemap-listings.xml", "/_shell.html", "/listings.html", "/listing.html"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "soldbyserwat"
+database_id = "REPLACE_WITH_D1_ID"
+
+[triggers]
+crons = ["7 * * * *"]
+
+[vars]
+SITE_URL = "https://soldbyserwat.com"
+HOUSEME_BASE = "https://houseme.ai/partner-api"
+FROM_EMAIL = "Serwat Ahmed <info@soldbyserwat.com>"
+GOOGLE_CLIENT_ID = ""
+SOLD_ENABLED = "false"
+DEBUG_SHAPE = "true"
+
+[observability]
+enabled = true

@@ -1,0 +1,574 @@
+[
+ {
+  "slug": "toronto-downtown",
+  "name": "Downtown Toronto",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "Downtown Toronto is where the city's energy concentrates: financial towers, theatres, galleries and some of the country's best restaurants, all within walking distance. Buyers here choose between glass condominiums with full amenities and Victorian row houses tucked onto quiet side streets.",
+  "hoods": [
+   "King West",
+   "Liberty Village",
+   "Yorkville",
+   "St. Lawrence Market",
+   "Distillery District",
+   "Corktown",
+   "CityPlace",
+   "Cabbagetown",
+   "Trinity Bellwoods",
+   "Little Italy"
+  ]
+ },
+ {
+  "slug": "toronto-midtown",
+  "name": "Midtown Toronto",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "Midtown balances city convenience with tree lined calm. Some of Toronto's most established family neighbourhoods sit here, alongside the fast growing condominium district around Yonge and Eglinton.",
+  "hoods": [
+   "Yonge and Eglinton",
+   "Davisville Village",
+   "Leaside",
+   "Forest Hill",
+   "Lawrence Park",
+   "Rosedale",
+   "Moore Park",
+   "Summerhill",
+   "Deer Park",
+   "Chaplin Estates"
+  ]
+ },
+ {
+  "slug": "toronto-north-york",
+  "name": "North York",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "North York offers range like few other parts of the city. Large estate homes near the Bridle Path and Hoggs Hollow sit a short drive from the busy condominium core along Yonge Street in Willowdale.",
+  "hoods": [
+   "Willowdale",
+   "Bayview Village",
+   "York Mills",
+   "Hoggs Hollow",
+   "The Bridle Path",
+   "Don Mills",
+   "Lawrence Manor",
+   "Bathurst Manor",
+   "Newtonbrook",
+   "Bedford Park"
+  ]
+ },
+ {
+  "slug": "toronto-etobicoke",
+  "name": "Etobicoke",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "Etobicoke stretches from the lakefront north to the airport, with quiet residential pockets in between. Its south end has become one of the city's most sought after waterfront areas.",
+  "hoods": [
+   "The Kingsway",
+   "Humber Valley Village",
+   "Princess Anne Manor",
+   "Edenbridge",
+   "Islington Village",
+   "Mimico",
+   "Humber Bay Shores",
+   "New Toronto",
+   "Long Branch",
+   "Markland Wood"
+  ]
+ },
+ {
+  "slug": "toronto-scarborough",
+  "name": "Scarborough",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "Scarborough holds some of Toronto's most dramatic natural settings, from the Scarborough Bluffs to Rouge National Urban Park. It also offers more space per dollar than most of the city.",
+  "hoods": [
+   "Cliffside",
+   "Birch Cliff",
+   "Guildwood",
+   "Highland Creek",
+   "Port Union",
+   "West Hill",
+   "Agincourt",
+   "Wexford",
+   "Rouge",
+   "Scarborough Village"
+  ]
+ },
+ {
+  "slug": "toronto-east-end",
+  "name": "Toronto East End",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "The east end blends lakeside living with some of Toronto's most loved main streets. It suits buyers who want a neighbourhood feel without giving up city access.",
+  "hoods": [
+   "The Beaches",
+   "Leslieville",
+   "Riverdale",
+   "Greektown on the Danforth",
+   "Playter Estates",
+   "East York",
+   "Upper Beaches",
+   "Danforth Village",
+   "Woodbine Heights",
+   "Governor's Bridge"
+  ]
+ },
+ {
+  "slug": "toronto-west-end",
+  "name": "Toronto West End",
+  "region": "toronto",
+  "city": "Toronto",
+  "intro": "The west end is built around High Park, Toronto's largest green space, and a string of character neighbourhoods with independent shops and restaurants.",
+  "hoods": [
+   "High Park",
+   "Roncesvalles",
+   "The Junction",
+   "Bloor West Village",
+   "Swansea",
+   "Baby Point",
+   "Parkdale",
+   "Junction Triangle",
+   "Dovercourt Park",
+   "Wallace Emerson"
+  ]
+ },
+ {
+  "slug": "mississauga",
+  "name": "Mississauga",
+  "region": "peel",
+  "city": "Mississauga",
+  "intro": "Mississauga is one of Canada's largest cities and offers everything from lakeside villages to new master planned neighbourhoods. Its downtown around Square One continues to grow upward.",
+  "hoods": [
+   "Port Credit",
+   "Lorne Park",
+   "Mineola",
+   "Clarkson",
+   "Streetsville",
+   "Erin Mills",
+   "Churchill Meadows",
+   "Meadowvale",
+   "City Centre",
+   "Cooksville"
+  ]
+ },
+ {
+  "slug": "brampton",
+  "name": "Brampton",
+  "region": "peel",
+  "city": "Brampton",
+  "intro": "Brampton is one of the fastest growing cities in the country and a favourite with families who want space, newer homes and strong community ties.",
+  "hoods": [
+   "Downtown Brampton",
+   "Castlemore",
+   "Springdale",
+   "Mount Pleasant",
+   "Credit Valley",
+   "Heart Lake",
+   "Bram West",
+   "Fletcher's Meadow",
+   "Sandringham-Wellington",
+   "Snelgrove"
+  ]
+ },
+ {
+  "slug": "caledon",
+  "name": "Caledon",
+  "region": "peel",
+  "city": "Caledon",
+  "intro": "Caledon sits on the Niagara Escarpment and the Oak Ridges Moraine, which gives it some of the most scenic countryside in the GTA. It attracts buyers looking for acreage, privacy and small town character.",
+  "hoods": [
+   "Bolton",
+   "Caledon East",
+   "Caledon Village",
+   "Inglewood",
+   "Palgrave",
+   "Alton",
+   "Cheltenham",
+   "Belfountain",
+   "Mono Mills",
+   "Valleywood"
+  ]
+ },
+ {
+  "slug": "vaughan",
+  "name": "Vaughan",
+  "region": "york",
+  "city": "Vaughan",
+  "intro": "Vaughan combines established family neighbourhoods with a new downtown at the Vaughan Metropolitan Centre. Kleinburg adds a village setting surrounded by the Humber River valley.",
+  "hoods": [
+   "Woodbridge",
+   "Kleinburg",
+   "Maple",
+   "Thornhill Woods",
+   "Vellore Village",
+   "Patterson",
+   "Concord",
+   "Vaughan Metropolitan Centre",
+   "Sonoma Heights",
+   "Elder Mills"
+  ]
+ },
+ {
+  "slug": "markham",
+  "name": "Markham",
+  "region": "york",
+  "city": "Markham",
+  "intro": "Markham is known for high ranking schools, a strong technology sector and the heritage charm of Main Street Unionville.",
+  "hoods": [
+   "Unionville",
+   "Markham Village",
+   "Cornell",
+   "Berczy Village",
+   "Cathedraltown",
+   "Angus Glen",
+   "Wismer",
+   "Greensborough",
+   "Cachet",
+   "Victoria Square"
+  ]
+ },
+ {
+  "slug": "richmond-hill",
+  "name": "Richmond Hill",
+  "region": "york",
+  "city": "Richmond Hill",
+  "intro": "Richmond Hill offers well established neighbourhoods, sought after schools and the natural beauty of the Oak Ridges Moraine at its northern edge.",
+  "hoods": [
+   "Bayview Hill",
+   "South Richvale",
+   "Mill Pond",
+   "Oak Ridges",
+   "Lake Wilcox",
+   "Jefferson",
+   "Westbrook",
+   "Rouge Woods",
+   "Richmond Hill Village",
+   "Langstaff"
+  ]
+ },
+ {
+  "slug": "aurora",
+  "name": "Aurora",
+  "region": "york",
+  "city": "Aurora",
+  "intro": "Aurora pairs a historic downtown with leafy, established streets and a growing reputation for private and public schools.",
+  "hoods": [
+   "Aurora Highlands",
+   "Hills of St. Andrew",
+   "Aurora Village",
+   "Bayview Northeast",
+   "Bayview Wellington",
+   "Aurora Heights"
+  ]
+ },
+ {
+  "slug": "newmarket",
+  "name": "Newmarket",
+  "region": "york",
+  "city": "Newmarket",
+  "intro": "Newmarket is York Region's hub for healthcare and services, with a lively historic Main Street and plenty of established family neighbourhoods.",
+  "hoods": [
+   "Historic Downtown",
+   "Stonehaven",
+   "Glenway Estates",
+   "Woodland Hill",
+   "Summerhill Estates",
+   "Armitage",
+   "Bristol-London",
+   "Gorham-College Manor",
+   "Huron Heights",
+   "Central Newmarket"
+  ]
+ },
+ {
+  "slug": "king",
+  "name": "King Township",
+  "region": "york",
+  "city": "King",
+  "intro": "King Township is horse country within the GTA. Its rolling hills, estate properties and small villages draw buyers who want privacy while staying close to the city.",
+  "hoods": [
+   "King City",
+   "Nobleton",
+   "Schomberg",
+   "Kettleby",
+   "Pottageville",
+   "Laskay",
+   "Snowball",
+   "Ansnorveldt"
+  ]
+ },
+ {
+  "slug": "whitchurch-stouffville",
+  "name": "Whitchurch-Stouffville",
+  "region": "york",
+  "city": "Whitchurch-Stouffville",
+  "intro": "Whitchurch-Stouffville blends a growing main street town with the rural hamlets and protected greenspace of the Oak Ridges Moraine.",
+  "hoods": [
+   "Stouffville",
+   "Ballantrae",
+   "Musselman's Lake",
+   "Gormley",
+   "Vandorf",
+   "Bloomington",
+   "Cedar Valley",
+   "Lemonville"
+  ]
+ },
+ {
+  "slug": "east-gwillimbury",
+  "name": "East Gwillimbury",
+  "region": "york",
+  "city": "East Gwillimbury",
+  "intro": "East Gwillimbury is one of York Region's newest growth areas, with new subdivisions rising alongside historic hamlets and farmland.",
+  "hoods": [
+   "Holland Landing",
+   "Sharon",
+   "Queensville",
+   "Mount Albert",
+   "River Drive Park",
+   "Brown Hill",
+   "Ravenshoe",
+   "Holt"
+  ]
+ },
+ {
+  "slug": "georgina",
+  "name": "Georgina",
+  "region": "york",
+  "city": "Georgina",
+  "intro": "Georgina wraps around the southern shore of Lake Simcoe and offers waterfront living within reach of the GTA.",
+  "hoods": [
+   "Keswick",
+   "Sutton",
+   "Jackson's Point",
+   "Pefferlaw",
+   "Willow Beach",
+   "Belhaven",
+   "Baldwin",
+   "Udora",
+   "Virginia",
+   "Port Bolster"
+  ]
+ },
+ {
+  "slug": "pickering",
+  "name": "Pickering",
+  "region": "durham",
+  "city": "Pickering",
+  "intro": "Pickering sits right at Toronto's eastern edge, with a waterfront around Frenchman's Bay and new neighbourhoods growing in Duffin Heights and Seaton.",
+  "hoods": [
+   "Bay Ridges",
+   "Frenchman's Bay",
+   "West Shore",
+   "Rosebank",
+   "Amberlea",
+   "Liverpool",
+   "Brock Ridge",
+   "Duffin Heights",
+   "Seaton",
+   "Claremont"
+  ]
+ },
+ {
+  "slug": "ajax",
+  "name": "Ajax",
+  "region": "durham",
+  "city": "Ajax",
+  "intro": "Ajax offers one of the longest stretches of public waterfront in the GTA along with affordable family neighbourhoods.",
+  "hoods": [
+   "South Ajax",
+   "Pickering Village",
+   "Central Ajax",
+   "Northwest Ajax",
+   "Northeast Ajax",
+   "Riverside",
+   "Nottingham",
+   "Lakeside",
+   "Southwood",
+   "Applecroft"
+  ]
+ },
+ {
+  "slug": "whitby",
+  "name": "Whitby",
+  "region": "durham",
+  "city": "Whitby",
+  "intro": "Whitby combines a historic downtown, a lakefront harbour and the small town feel of Brooklin to the north.",
+  "hoods": [
+   "Brooklin",
+   "Port Whitby",
+   "Downtown Whitby",
+   "Williamsburg",
+   "Taunton North",
+   "Rolling Acres",
+   "Blue Grass Meadows",
+   "Pringle Creek",
+   "Lynde Creek",
+   "Rural Whitby"
+  ]
+ },
+ {
+  "slug": "oshawa",
+  "name": "Oshawa",
+  "region": "durham",
+  "city": "Oshawa",
+  "intro": "Oshawa is Durham's largest city, with a growing university district, a revitalized downtown and strong value for first time buyers and investors.",
+  "hoods": [
+   "Windfields",
+   "Kedron",
+   "Northglen",
+   "Samac",
+   "Centennial",
+   "Eastdale",
+   "Lakeview",
+   "McLaughlin",
+   "Taunton",
+   "Downtown Oshawa"
+  ]
+ },
+ {
+  "slug": "clarington",
+  "name": "Clarington",
+  "region": "durham",
+  "city": "Clarington",
+  "intro": "Clarington is Durham Region's eastern gateway, a collection of welcoming towns with historic main streets and growing new neighbourhoods.",
+  "hoods": [
+   "Bowmanville",
+   "Courtice",
+   "Newcastle",
+   "Orono",
+   "Newtonville",
+   "Enniskillen",
+   "Hampton",
+   "Bond Head",
+   "Wilmot Creek",
+   "Port Darlington"
+  ]
+ },
+ {
+  "slug": "uxbridge",
+  "name": "Uxbridge",
+  "region": "durham",
+  "city": "Uxbridge",
+  "intro": "Uxbridge calls itself the Trail Capital of Canada, and for good reason. Its forests, trails and countryside attract buyers seeking a quieter life.",
+  "hoods": [
+   "Uxbridge Town",
+   "Goodwood",
+   "Leaskdale",
+   "Zephyr",
+   "Glen Major",
+   "Coppins Corners",
+   "Sandford",
+   "Quaker Village"
+  ]
+ },
+ {
+  "slug": "scugog",
+  "name": "Scugog",
+  "region": "durham",
+  "city": "Scugog",
+  "intro": "Scugog surrounds Lake Scugog and is home to Port Perry, one of Ontario's most charming lakeside downtowns.",
+  "hoods": [
+   "Port Perry",
+   "Caesarea",
+   "Blackstock",
+   "Greenbank",
+   "Seagrave",
+   "Nestleton",
+   "Prince Albert",
+   "Utica",
+   "Scugog Island",
+   "Epsom"
+  ]
+ },
+ {
+  "slug": "brock",
+  "name": "Brock",
+  "region": "durham",
+  "city": "Brock",
+  "intro": "Brock is the northernmost part of Durham Region, with Lake Simcoe shoreline and peaceful farm country.",
+  "hoods": [
+   "Beaverton",
+   "Cannington",
+   "Sunderland",
+   "Wilfrid",
+   "Lake Simcoe shoreline"
+  ]
+ },
+ {
+  "slug": "oakville",
+  "name": "Oakville",
+  "region": "halton",
+  "city": "Oakville",
+  "intro": "Oakville is among the most prestigious places to live in Canada. It pairs a historic lakeside downtown with top ranked schools and some of the GTA's finest estate homes.",
+  "hoods": [
+   "Old Oakville",
+   "Eastlake",
+   "Morrison",
+   "Bronte",
+   "Glen Abbey",
+   "Joshua Creek",
+   "Clearview",
+   "River Oaks",
+   "West Oak Trails",
+   "Preserve"
+  ]
+ },
+ {
+  "slug": "burlington",
+  "name": "Burlington",
+  "region": "halton",
+  "city": "Burlington",
+  "intro": "Burlington sits between the lake and the Niagara Escarpment, combining a walkable downtown with friendly, established neighbourhoods.",
+  "hoods": [
+   "Downtown Burlington",
+   "Roseland",
+   "Shoreacres",
+   "Aldershot",
+   "Tyandaga",
+   "Millcroft",
+   "Alton Village",
+   "Orchard",
+   "Headon Forest",
+   "Brant Hills"
+  ]
+ },
+ {
+  "slug": "milton",
+  "name": "Milton",
+  "region": "halton",
+  "city": "Milton",
+  "intro": "Milton has grown into a vibrant town for young families, with new neighbourhoods set against the backdrop of the Niagara Escarpment.",
+  "hoods": [
+   "Old Milton",
+   "Dempsey",
+   "Beaty",
+   "Clarke",
+   "Willmott",
+   "Harrison",
+   "Ford",
+   "Timberlea",
+   "Scott",
+   "Coates"
+  ]
+ },
+ {
+  "slug": "halton-hills",
+  "name": "Halton Hills",
+  "region": "halton",
+  "city": "Halton Hills",
+  "intro": "Halton Hills brings together the town of Georgetown, the community of Acton and historic hamlets such as Glen Williams in a green, rolling setting.",
+  "hoods": [
+   "Georgetown",
+   "Acton",
+   "Glen Williams",
+   "Norval",
+   "Limehouse",
+   "Terra Cotta",
+   "Ballinafad",
+   "Stewarttown",
+   "Silver Creek",
+   "Delrex"
+  ]
+ }
+]

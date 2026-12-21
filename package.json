@@ -1,0 +1,5 @@
+{
+  "name": "soldbyserwat",
+  "private": true,
+  "devDependencies": { "wrangler": "^4" }
+}

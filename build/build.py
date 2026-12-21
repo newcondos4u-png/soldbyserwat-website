@@ -3,7 +3,7 @@
 Run:  python3 build/build.py
 Edit SITE below to change contact details, brokerage and domain everywhere at once.
 """
-import json, os, random, html
+import json, os, random, html, re
 from datetime import date
 from communities import COMMUNITIES, REGIONS
 
@@ -199,7 +199,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
     url = SITE["url"] + "/" + ("" if path == "index.html" else path)
     ld = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in [agent_ld(), *lds])
     links = "".join(f'<li><a class="link{" link--on" if active == h else ""}" href="{root}{h}"{" aria-current=\"page\"" if active == h else ""}>{n}</a></li>' for n, h in NAV)
-    drawer = "".join(f'<li style="--n:{i}"><a href="{root}{h}">{n}</a></li>' for i, (n, h) in enumerate( [("Home", "index.html"), *NAV, ("Contact", "contact.html")]))
+    drawer = "".join(f'<li style="--n:{i}"><a href="{root}{h}">{n}</a></li>' for i, (n, h) in enumerate( [("Home", "index.html"), *NAV, ("Contact", "contact.html"), ("My account", "account.html")]))
     pre = f'<div class="preloader" aria-hidden="true"><div><div class="preloader__name">{"".join(f"<span style=\"animation-delay:{i*0.05:.2f}s\">{c if c != " " else "&nbsp;"}</span>" for i, c in enumerate(SITE["name"]))}</div><div class="preloader__line"></div></div></div>' if is_home else ""
     doc = f'''<!doctype html>
 <html lang="en-CA" class="no-js" data-root="{root}">
@@ -233,7 +233,7 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 <header class="nav" id="top">
   <div class="wrap nav__in">
     <a class="brand" href="{root}index.html" aria-label="{SITE['name']}, home"><span class="brand__txt"><span class="brand__name">{SITE['name']}</span><span class="brand__sub">{SITE['brokerage']}, {SITE['brokerage_type']}</span></span></a>
-    <nav aria-label="Main"><ul class="nav__links">{links}<li><a class="btn" data-magnetic href="{root}contact.html">Book a consultation</a></li></ul></nav>
+    <nav aria-label="Main"><ul class="nav__links">{links}<li><a class="link" data-account-link href="{root}account.html">Sign in</a></li><li><a class="btn" data-magnetic href="{root}contact.html">Book a consultation</a></li></ul></nav>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
   </div>
 </header>
@@ -244,6 +244,8 @@ def page(path, title, desc, body, root="", lds=(), active="", noindex=False, ext
 {footer(root)}
 <script src="{root}assets/js/config.js"></script>
 <script src="{root}assets/js/main.js?v={VER}" defer></script>
+<script src="{root}assets/js/mls.js?v={VER}" defer></script>
+<script src="{root}assets/js/auth.js?v={VER}" defer></script>
 {extra_js}
 </body>
 </html>'''
@@ -307,6 +309,30 @@ def faq_html(faqs):
     return '<div class="faq">' + "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in faqs) + "</div>"
 
 # ------------------------------------------------------------------ pages
+SHORTCUTS = [("Toronto condos", "/homes-for-sale/toronto/condos/"), ("Toronto houses", "/homes-for-sale/toronto/houses/"), ("Whitby homes", "/homes-for-sale/whitby/"), ("Pickering houses", "/homes-for-sale/pickering/houses/"), ("Ajax homes", "/homes-for-sale/ajax/"), ("Oakville homes", "/homes-for-sale/oakville/"), ("Toronto rentals", "/homes-for-rent/toronto/"), ("Luxury $2M+", "/homes-for-sale/toronto/luxury/")]
+
+def search_panel(root=""):
+    price = lambda label: f'<option value="">{label}</option>' + "".join(f'<option value="{v}">${v:,}</option>' for v in (300000, 500000, 750000, 1000000, 1250000, 1500000, 2000000, 3000000, 5000000, 10000000))
+    chips = "".join(f'<a class="chip" href="{u}">{n}</a>' for n, u in SHORTCUTS)
+    return f'''<form class="search-panel" action="{root}listings.html" method="get">
+  <div class="search-panel__tabs" role="radiogroup" aria-label="Buy or rent">
+    <label><input type="radio" name="transaction" value="sale" checked><span>Buy</span></label>
+    <label><input type="radio" name="transaction" value="lease"><span>Rent</span></label>
+    <a class="search-panel__sold" href="{root}account.html" data-join data-why="Create a free account to see sold prices when they are available.">Sold</a>
+  </div>
+  <div class="search-panel__fields">
+    <div class="field"><select id="sp-city" name="city"><option value="">All GTA</option>{city_options()}</select><label for="sp-city">Where</label></div>
+    <div class="field"><select id="sp-type" name="type"><option value="">Any type</option><option value="house">House</option><option value="condo">Condo</option><option value="townhouse">Townhouse</option><option value="multi-family">Multi-family</option></select><label for="sp-type">Type</label></div>
+    <div class="field"><select id="sp-min" name="minPrice">{price("No min")}</select><label for="sp-min">Min price</label></div>
+    <div class="field"><select id="sp-max" name="maxPrice">{price("No max")}</select><label for="sp-max">Max price</label></div>
+    <div class="field"><select id="sp-beds" name="minBeds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select><label for="sp-beds">Beds</label></div>
+    <div class="field"><select id="sp-baths" name="minBaths"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select><label for="sp-baths">Baths</label></div>
+    <button class="btn btn--solid" type="submit">Search homes</button>
+  </div>
+  <div class="search-panel__popular"><span class="small muted">Popular</span>{chips}</div>
+</form>
+<script>document.currentScript.previousElementSibling.addEventListener("submit",function(e){{[...this.elements].forEach(function(el){{if(el.name&&!el.value)el.disabled=true;}});}});</script>'''
+
 def build_home():
     slides = [("house_night", "Contemporary luxury home lit at night"), ("house_stone", "Stone luxury home at dusk"), ("villa", "Modern luxury home with pool"), ("house_pool", "Luxury home with infinity pool")]
     slide_html = "".join(f'<div class="hero__slide{" active" if i == 0 else ""}">{pic(k, a, 2400, eager=(i == 0))}</div>' for i, (k, a) in enumerate(slides))
@@ -341,17 +367,21 @@ def build_home():
   <div class="img-reveal intro__img"><img src="assets/img/serwat-ahmed.jpg?v={VER}" alt="Serwat Ahmed, GTA REALTOR with The Agency, Brokerage" loading="lazy" style="object-position:50% 20%"></div>
 </section>
 
+<section class="section ivory home-search" data-theme="light" aria-label="Search homes">
+  <div class="wrap"><h2 class="t-2 center">Find your next home</h2><p class="lede center" style="margin:1rem auto 2.4rem;max-width:620px">Live listings across Toronto, Peel, York, Durham and Halton, updated through the day.</p>{search_panel()}</div>
+</section>
+
 <section class="section dark" id="ch3" data-theme="dark" aria-label="By the numbers">
   <div class="wrap"><div class="figures">{fig_html}</div></div>
 </section>
 
-<section class="feature" id="ch4" data-theme="dark" aria-label="Featured properties" data-feature='{feat_data}'>
+<section class="feature" id="ch4" data-theme="dark" aria-label="Featured homes for sale" data-feature='{feat_data}' data-feature-live>
   {feat_html}
   <button class="feature__nav feature__nav--prev" type="button" aria-label="Previous property"></button>
   <button class="feature__nav feature__nav--next" type="button" aria-label="Next property"></button>
   <div class="feature__cap">
-    <div><p class="eyebrow" style="margin:0">Featured property <span class="feature__tag">Sample preview</span></p><h3 data-feat-name>{feats[0][1]}</h3><p class="ital" data-feat-meta>{feats[0][2]}, {feats[0][3]}</p></div>
-    <a class="btn" href="listings.html" data-feat-link>View all properties</a>
+    <div><p class="eyebrow" style="margin:0">Luxury homes for sale in the GTA</p><h3 data-feat-name>Explore luxury homes</h3><p class="ital" data-feat-meta>Detached homes from $2,000,000</p><p class="feature__disc" data-feat-disclaimer></p></div>
+    <a class="btn" href="listings.html?type=house&minPrice=2000000" data-feat-link>View luxury homes</a>
   </div>
 </section>
 
@@ -393,9 +423,9 @@ def build_home():
 
 <section class="section" id="ch9" data-theme="light" aria-label="Properties">
   <div class="wrap">
-    <div class="center" style="margin-bottom:3.4rem"><h2 class="t-1" data-split>Properties</h2><p class="lede" data-fade style="margin-top:1.2rem">A selection of homes across the GTA.</p></div>
+    <div class="center" style="margin-bottom:3.4rem"><h2 class="t-1" data-split>New on the market</h2><p class="lede" data-fade style="margin-top:1.2rem">The latest homes for sale across the GTA. Tap the heart to save any home to your free account.</p></div>
     <div class="cards" data-listings='{{"limit":3}}'></div>
-    <p class="mls-note center" data-mls-note>Live listings from the Toronto Regional Real Estate Board are being connected. The homes above are sample previews.</p>
+    <div class="center" style="margin-top:2.4rem"><a class="btn" href="listings.html">Search all GTA homes</a></div>
   </div>
 </section>
 
@@ -417,7 +447,7 @@ def build_home():
     website_ld = {"@context": "https://schema.org", "@type": "WebSite", "name": f"{SITE['name']} Real Estate", "url": SITE["url"] + "/"}
     return page("index.html", f"{SITE['name']} | Toronto and GTA Luxury Real Estate | {SITE['brokerage']}, Brokerage",
                 f"{SITE['name']} is a GTA REALTOR with {SITE['brokerage']}, Brokerage and {SITE['years']} years of experience in resale, pre-construction, leasing and commercial real estate across Toronto, Peel, York, Durham and Halton. Top producer in Durham Region 2020 to 2023.",
-                body, lds=[website_ld], is_home=True, extra_js='<script src="assets/js/mls.js" defer></script>')
+                body, lds=[website_ld], is_home=True, extra_js='')
 
 def build_about():
     body = phero(f"Over fifteen years of helping the GTA move.", f"Meet {SITE['name']}, a {SITE['title']} with {SITE['brokerage']}, {SITE['brokerage_type']}, serving buyers, sellers, landlords, tenants and investors across the Greater Toronto Area.", [("Home", "index.html"), ("About", None)], "sky_night") + f'''
@@ -532,41 +562,83 @@ def build_sell():
                 "Sell your Toronto or GTA home with Serwat Ahmed. Request a free home valuation and get a pricing, staging and marketing plan from a REALTOR with over 15 years of experience.",
                 body, lds=[faq_ld(SELL_FAQ), crumbs_ld([("Home", "/"), ("Sell", "/sell.html")])], active="sell.html")
 
+def slugify_city(c):
+    return re.sub(r"[^a-z0-9]+", "-", c.lower()).strip("-")
+
+def city_links():
+    names = sorted({"Toronto" if c["slug"].startswith("toronto-") else c["name"].replace(" Township", "") for c in COMMUNITIES})
+    return "".join(f'<a class="chip" href="/homes-for-sale/{slugify_city(n)}/">{n}</a>' for n in names)
+
 def city_options():
     names = sorted({"Toronto" if c["slug"].startswith("toronto-") else c["name"].replace(" Township", "") for c in COMMUNITIES})
     return "".join(f'<option value="{n}">{n}</option>' for n in names)
 
 def build_listings():
-    body = phero("Homes for sale across the GTA.", "Search residential listings across Toronto, Peel, York, Durham and Halton. Live MLS® data from the Toronto Regional Real Estate Board is being connected.", [("Home", "index.html"), ("Listings", None)], "house_pool") + f'''
+    price_opts = lambda label: f'<option value="">{label}</option>' + "".join(f'<option value="{v}">${v:,}</option>' for v in (300000, 500000, 750000, 1000000, 1250000, 1500000, 2000000, 3000000, 5000000))
+    body = phero("Homes for sale across the GTA.", "Live listings across Toronto, Peel, York, Durham and Halton, updated through the day. Create a free account to save homes and get new listings by email.", [("Home", "index.html"), ("Listings", None)], "house_pool") + f'''
 <section class="section" data-theme="light" style="padding-top:3rem">
   <div class="wrap">
     <form class="filters" id="filters">
-      <div class="field"><select id="f-city" name="city"><option value="">All cities</option>{city_options()}</select><label for="f-city">City</label></div>
-      <div class="field"><select id="f-type" name="type"><option value="">Any type</option><option>Detached</option><option>Semi-Detached</option><option>Townhouse</option><option>Condo Apartment</option></select><label for="f-type">Property type</label></div>
-      <div class="field"><select id="f-min" name="minPrice"><option value="">No minimum</option><option value="500000">$500,000</option><option value="750000">$750,000</option><option value="1000000">$1,000,000</option><option value="1500000">$1,500,000</option><option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option></select><label for="f-min">Min price</label></div>
-      <div class="field"><select id="f-max" name="maxPrice"><option value="">No maximum</option><option value="750000">$750,000</option><option value="1000000">$1,000,000</option><option value="1500000">$1,500,000</option><option value="2000000">$2,000,000</option><option value="3000000">$3,000,000</option><option value="5000000">$5,000,000</option></select><label for="f-max">Max price</label></div>
-      <div class="field"><select id="f-beds" name="beds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select><label for="f-beds">Bedrooms</label></div>
-      <div><button class="btn" type="submit">Search homes</button></div>
+      <div class="field"><select id="f-city" name="city"><option value="">All GTA</option>{city_options()}</select><label for="f-city">City</label></div>
+      <div class="field"><select id="f-tx" name="transaction"><option value="sale">For sale</option><option value="lease">For lease</option></select><label for="f-tx">Buy or lease</label></div>
+      <div class="field"><select id="f-type" name="type"><option value="">Any type</option><option value="house">House</option><option value="condo">Condo</option><option value="townhouse">Townhouse</option><option value="multi-family">Multi-family</option></select><label for="f-type">Property type</label></div>
+      <div class="field"><select id="f-min" name="minPrice">{price_opts("No minimum")}</select><label for="f-min">Min price</label></div>
+      <div class="field"><select id="f-max" name="maxPrice">{price_opts("No maximum")}</select><label for="f-max">Max price</label></div>
+      <div class="field"><select id="f-beds" name="minBeds"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option></select><label for="f-beds">Bedrooms</label></div>
+      <div class="field"><select id="f-baths" name="minBaths"><option value="">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select><label for="f-baths">Bathrooms</label></div>
     </form>
+    <div class="chips-row" style="margin:1.4rem 0 0"><span class="small muted" style="align-self:center;margin-right:.4rem">Popular</span>{"".join(f'<a class="chip" href="{u}">{n}</a>' for n, u in SHORTCUTS)}</div>
+    <div class="results-bar"><p class="caps" id="count"></p></div>
+    <div class="save-search" data-save-search='{{}}'></div>
     <div class="cards" id="results"></div>
-    <p class="mls-note" data-mls-note>Live TRREB listings are being connected. The homes shown are sample previews of the layout, not properties for sale.</p>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
   </div>
-</section>'''
-    js = '''<script src="assets/js/mls.js" defer></script>
-<script defer>
+</section>
+<section class="section ivory" data-theme="light"><div class="wrap center"><h2 class="t-2">Browse by city</h2><div class="chips-row" style="justify-content:center;margin-top:2rem">{city_links()}</div></div></section>'''
+    js = """<script>
 addEventListener("DOMContentLoaded", () => {
-  const f = document.getElementById("filters"), out = document.getElementById("results");
+  const f = document.getElementById("filters"), out = document.getElementById("results"), pager = document.getElementById("pager"), count = document.getElementById("count");
   const qs = new URLSearchParams(location.search);
   for (const [k, v] of qs) { const el = f.elements[k]; if (el) el.value = v; }
-  const run = () => { const p = Object.fromEntries(new FormData(f)); MLS.render(out, p); history.replaceState(null, "", "?" + new URLSearchParams(Object.entries(p).filter(([,v]) => v))); };
-  f.addEventListener("submit", (e) => { e.preventDefault(); run(); });
-  f.addEventListener("change", run);
+  let page = parseInt(qs.get("page") || "1", 10) || 1;
+  const params = () => Object.fromEntries([...new FormData(f)].filter(([, v]) => v));
+  window.__currentSearch = params;
+  const run = async () => {
+    const p = { ...params(), page, pageSize: 24 };
+    history.replaceState(null, "", "?" + new URLSearchParams(Object.entries(p).filter(([k, v]) => v && !(k === "page" && v === 1) && k !== "pageSize")));
+    const data = await MLS.render(out, p);
+    if (!data) return;
+    count.textContent = data.total ? `${data.total.toLocaleString("en-CA")} homes found` : "";
+    const pages = Math.min(40, Math.ceil((data.total || 0) / 24));
+    pager.innerHTML = pages > 1 ? `${page > 1 ? '<button class="btn" data-p="-1" type="button">Previous</button>' : ""}<span class="caps">Page ${page} of ${pages}</span>${page < pages ? '<button class="btn" data-p="1" type="button">Next</button>' : ""}` : "";
+  };
+  pager.addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (!b) return; page += +b.dataset.p; run(); scrollTo({ top: f.offsetTop - 120, behavior: "smooth" }); });
+  f.addEventListener("change", () => { page = 1; run(); });
   run();
 });
-</script>'''
+</script>"""
     return page("listings.html", "GTA Homes for Sale | Toronto MLS Listings | Serwat Ahmed",
-                "Search homes for sale in Toronto, Mississauga, Vaughan, Markham, Oakville and across the GTA. Detached homes, townhouses and condos with Serwat Ahmed, REALTOR.",
+                "Search live homes for sale and for lease in Toronto, Mississauga, Vaughan, Markham, Oakville, Pickering, Whitby and across the GTA. Save homes and get new listing alerts free.",
                 body, lds=[crumbs_ld([("Home", "/"), ("Listings", "/listings.html")])], active="listings.html", extra_js=js)
+
+def build_account():
+    body = f'''<section class="phero phero--short" data-theme="dark"><div class="phero__bg">{pic("lounge", "", 2000, eager=True)}</div><div class="wrap"><h1 class="t-1">My account</h1><p class="lede">Your saved homes, saved searches and recently viewed homes in one place.</p></div></section>
+<section class="section" data-theme="light" data-account style="padding-top:3rem"><div class="wrap">
+  <div data-signed-out>
+    <div class="center" style="max-width:640px;margin:0 auto"><h2 class="t-2">Create your free account</h2>
+    <p class="lede" style="margin-top:1.2rem">Members can save homes, save searches with new-listing email alerts, see every home they have viewed and keep private notes.</p>
+    <div class="btn-row"><button class="btn btn--solid" type="button" data-open-auth>Sign in or create account</button></div></div>
+  </div>
+  <div data-signed-in hidden>
+    <h2 class="t-3" data-hello></h2>
+    <div class="tabs" role="tablist"><button type="button" role="tab" data-tab="favourites">Saved homes</button><button type="button" role="tab" data-tab="searches">Saved searches</button><button type="button" role="tab" data-tab="history">Recently viewed</button><button type="button" role="tab" data-tab="settings">Settings</button></div>
+    <div data-panel></div>
+  </div>
+</div></section>'''
+    return page("account.html", "My account | Serwat Ahmed Real Estate", "Your saved homes, saved searches and listing alerts on soldbyserwat.com.", body, noindex=True, extra_js='<script src="assets/js/account.js?v=' + VER + '" defer></script>')
+
+def build_shell():
+    page("_shell.html", "__TITLE__", "__DESC__", "<!--BODY-->", root="/")
 
 def build_listing_detail():
     body = f'''<section class="phero" data-theme="dark" style="padding-bottom:3rem">
@@ -585,8 +657,7 @@ def build_listing_detail():
     </div>
   </div>
 </section>'''
-    js = '''<script src="assets/js/mls.js" defer></script>
-<script defer>
+    js = '''<script defer>
 addEventListener("DOMContentLoaded", async () => {
   const id = new URLSearchParams(location.search).get("id");
   const $ = (i) => document.getElementById(i);
@@ -657,9 +728,10 @@ def build_communities():
 </section>
 <section class="section dark" data-theme="dark">
   <div class="wrap">
-    <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem"><h2 class="t-2" data-split>Listings in {n}.</h2><a class="btn btn--ghost" href="../listings.html?city={city}">Search {city}</a></div>
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:2.6rem"><h2 class="t-2" data-split>Listings in {n}.</h2><a class="btn" href="/homes-for-sale/{slugify_city(city)}/">All homes for sale in {city}</a></div>
     <div class="cards" data-listings='{json.dumps({"city": city, "limit": 6})}'></div>
-    <p class="mls-note" data-mls-note>Live TRREB listings for {n} will appear here once the MLS® feed is connected.</p>
+    <p class="mls-note" data-mls-note></p>
+    <div class="save-search" data-save-search='{json.dumps({"city": city, "transaction": "sale"})}'></div>
   </div>
 </section>
 <section class="section" data-theme="light">
@@ -672,7 +744,7 @@ def build_communities():
         page(f"communities/{c['slug']}.html", f"{n} Homes for Sale and Real Estate Guide | Serwat Ahmed, REALTOR",
              f"Buying or selling in {n}? Neighbourhoods, home types, commuting and listings in {n}, with GTA REALTOR Serwat Ahmed. {c['short']} and more.",
              body, root="../", lds=[faq_ld(faqs), place, crumbs_ld([("Home", "/"), ("Communities", "/communities.html"), (n, f"/communities/{c['slug']}.html")])],
-             active="communities.html", extra_js='<script src="../assets/js/mls.js" defer></script>')
+             active="communities.html", extra_js='')
 
 def build_contact():
     body = phero("Let's talk.", "Call, email or send a message. Serwat personally replies to every enquiry, usually within one business day.", [("Home", "index.html"), ("Contact", None)], "house_night") + f'''
@@ -705,7 +777,9 @@ def build_privacy():
 <h3>How it is used</h3><p>Your information is used only to respond to your enquiry and to provide the real estate services you request. It is never sold. It may be shared with {SITE['brokerage']} as required for record keeping under Ontario real estate regulations.</p>
 <h3>Consent and your choices</h3><p>By submitting a form you consent to being contacted about your enquiry. You may withdraw consent or ask to see, correct or delete your information at any time by contacting {SITE['name']} at {SITE['phone']}{mail(" or ", "link")}.</p>
 <h3>Cookies and analytics</h3><p>This website uses Google Analytics to understand how visitors find and use the site, such as which pages are viewed and how long visits last. Google Analytics uses cookies and collects information such as your approximate location, device and browser. It does not give us your name or contact details. You can opt out at any time with the <a class="link" href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics opt out browser add on</a> or by blocking cookies in your browser.</p>
-<h3>Listing data</h3><p>Listing information is provided by the Toronto Regional Real Estate Board and is deemed reliable but not guaranteed. It is intended for consumers' personal, non commercial use and may not be used for any purpose other than identifying properties consumers may be interested in purchasing.</p>
+<h3>Member accounts</h3><p>If you create a free account, we keep your email address, your name, any phone number you add, and the homes, searches and notes you save, so these features work for you. If you turn on listing alerts, we email you new homes that match your saved searches. Every alert has an unsubscribe link, and you can delete your account and everything saved with it at any time from your account settings.</p>
+<h3>Listing data and your IP address</h3><p>Listings on this website come from the listing brokerages through our listings provider, HouseMe. When you view a page that shows listings, your IP address is shared with HouseMe for security, so that it can block spam and automated copying without affecting real visitors. HouseMe does not receive your name, email address or any other details you give us. Listing information is deemed reliable but not guaranteed, is intended for consumers' personal, non commercial use, and may not be used for any purpose other than identifying properties consumers may be interested in buying or leasing.</p>
+<h3>Email delivery</h3><p>Messages you send through this website, sign in codes and listing alerts are delivered through our email provider, Resend, which processes your email address only to deliver these messages.</p>
 <h3>Questions</h3><p>Contact {SITE['name']} at {SITE['phone']}{mail(" or ", "link")}.</p>
 </div></section>'''
     return page("privacy.html", "Privacy Policy | Serwat Ahmed Real Estate", "How Serwat Ahmed Real Estate collects, uses and protects personal information shared through this website.", body)
@@ -722,7 +796,7 @@ def build_meta(urls):
         sm += f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>\n"
     sm += "</urlset>\n"
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /listing.html\n\nSitemap: {SITE['url']}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /listing.html\nDisallow: /api/\nDisallow: /account.html\n\nSitemap: {SITE['url']}/sitemap.xml\nSitemap: {SITE['url']}/sitemap-listings.xml\n")
     open(os.path.join(OUT, "site.webmanifest"), "w").write(json.dumps({"name": f"{SITE['name']} Real Estate", "short_name": SITE["name"], "start_url": "/", "display": "standalone", "background_color": "#0f2529", "theme_color": "#0f2529", "icons": [{"src": "/assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]}, indent=2))
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     host = SITE["url"].replace("https://", "").replace("http://", "")
@@ -814,7 +888,9 @@ if __name__ == "__main__":
     urls.append(SITE["url"] + "/communities.html")
     urls += [f"{SITE['url']}/communities/{c['slug']}.html" for c in COMMUNITIES]
     urls += build_services()
-    build_listing_detail(); build_privacy(); build_404()
+    build_account(); build_shell(); build_privacy(); build_404()
+    comm_out = [dict(slug=c["slug"], name=c["name"], region=c["region"], city=("Toronto" if c["slug"].startswith("toronto-") else c["name"].replace(" Township", "")), intro=c["intro"], hoods=c["hoods"]) for c in COMMUNITIES]
+    open(os.path.join(os.path.dirname(__file__), "..", "src", "communities.json"), "w").write(json.dumps(comm_out, indent=1))
     urls.append(SITE["url"] + "/privacy.html")
     build_meta(urls)
     print(f"Built {len(urls) + 2} pages into docs/")

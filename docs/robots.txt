@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /listing.html
+Disallow: /api/
+Disallow: /account.html
 
 Sitemap: https://soldbyserwat.com/sitemap.xml
+Sitemap: https://soldbyserwat.com/sitemap-listings.xml
